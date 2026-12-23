@@ -1,0 +1,71 @@
+// Deviation to restrict tone generator names to values accepted by the EOS CLI.
+// Needed because 'pattern' is not supported by AYG.
+module arista-l1-tone-gen-deviations {
+  yang-version 1;
+  namespace
+    "http://arista.com/yang/experimental/eos/arista-l1-tone-gen-deviations";
+  prefix arista-l1-tone-gen-deviations;
+
+  import arista-exp-eos {
+    prefix arista-exp-eos;
+  }
+  import arista-l1-tone-gen {
+    prefix arista-l1-tone-gen;
+  }
+  import openconfig-extensions {
+    prefix oc-ext;
+  }
+
+  organization
+    "Arista Networks <http://arista.com/>";
+  contact
+    "Arista Networks <http://arista.com/>";
+  description
+    "Tone generator name restrictions for Arista EOS.
+
+     Copyright (c) 2026 Arista Networks, Inc. All rights reserved.";
+
+  oc-ext:openconfig-version "1.0.0";
+
+  revision 2026-09-28 {
+    description
+      "Initial revision.";
+    reference
+      "1.0.0";
+  }
+
+  typedef tone-generator-name {
+    type string {
+      pattern '[A-Za-z0-9_.:{}\[\]-]+';
+    }
+    description
+      "A tone generator name accepted by the EOS CLI.";
+  }
+
+  deviation
+    "/arista-exp-eos:arista/arista-l1-tone-gen:l1"
+  + "/arista-l1-tone-gen:tone-generation"
+  + "/arista-l1-tone-gen:generators"
+  + "/arista-l1-tone-gen:generator"
+  + "/arista-l1-tone-gen:name" {
+    description
+      "Restrict tone generator names to values accepted by the EOS CLI.";
+    deviate replace {
+      type tone-generator-name;
+    }
+  }
+
+  deviation
+    "/arista-exp-eos:arista/arista-l1-tone-gen:l1"
+  + "/arista-l1-tone-gen:tone-generation"
+  + "/arista-l1-tone-gen:interfaces"
+  + "/arista-l1-tone-gen:interface"
+  + "/arista-l1-tone-gen:config"
+  + "/arista-l1-tone-gen:generator" {
+    description
+      "Restrict selected generator names to values accepted by the EOS CLI.";
+    deviate replace {
+      type tone-generator-name;
+    }
+  }
+}
